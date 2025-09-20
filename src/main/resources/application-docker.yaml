@@ -1,0 +1,188 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ${SPRING_APPLICATION_NAME:distributed-inventory}
+  config:
+    activate:
+      on-profile: ${SPRING_PROFILES_ACTIVE:docker}
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:host.docker.internal}:${DB_PORT:5432}/${DB_NAME:distributed_inventory}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:maicol123}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT:20000}
+      idle-timeout: ${DB_IDLE_TIMEOUT:300000}
+      max-lifetime: ${DB_MAX_LIFETIME:1200000}
+
+  redis:
+    host: ${REDIS_HOST:redis}
+    port: ${REDIS_PORT:6379}
+    timeout: ${REDIS_TIMEOUT:2000ms}
+    lettuce:
+      pool:
+        max-active: ${REDIS_POOL_MAX_ACTIVE:20}
+        max-idle: ${REDIS_POOL_MAX_IDLE:10}
+        min-idle: ${REDIS_POOL_MIN_IDLE:5}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: ${CACHE_TTL:300s}
+
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: ${JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: ${JPA_FORMAT_SQL:true}
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: ${JPA_BATCH_SIZE:20}
+    open-in-view: false
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+logging:
+  level:
+    com.mercadolibre.distributed_inventory: ${LOG_LEVEL_APP:DEBUG}
+    org.springframework.cache: ${LOG_LEVEL_CACHE:INFO}
+    org.springframework.transaction: ${LOG_LEVEL_TRANSACTION:DEBUG}
+    org.hibernate.SQL: ${LOG_LEVEL_SQL:DEBUG}
+    org.hibernate.type.descriptor.sql.BasicBinder: ${LOG_LEVEL_SQL_BINDER:TRACE}
+    org.springframework.boot.context.config: ${LOG_LEVEL_CONFIG:DEBUG}
+    io.github.resilience4j: DEBUG
+    com.mercadolibre.distributed_inventory.application.service: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS:health,info,metrics,prometheus}
+      base-path: ${MANAGEMENT_BASE_PATH:/actuator}
+  endpoint:
+    health:
+      show-details: ${HEALTH_SHOW_DETAILS:always}
+      show-components: ${HEALTH_SHOW_COMPONENTS:always}
+  health:
+    redis:
+      enabled: true
+    db:
+      enabled: true
+    custom:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: ${PROMETHEUS_ENABLED:true}
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    try-it-out-enabled: true
+    operations-sorter: alpha
+    tags-sorter: alpha
+    display-request-duration: true
+    display-operation-id: true
+  show-actuator: true
+  group-configs:
+    - group: distributed_inventory
+      display-name: Distributed Inventory API
+      paths-to-match: /api/v1/**
+      packages-to-scan: com.mercadolibre.distributed_inventory
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvckpXVFRoYXRJc1ZlcnlTZWN1cmVBbmRIYXNBdExlYXN0NjRCeXRlc0ZvckVudGVycHJpc2VBcHBsaWNhdGlvbk1lcmNhZG9MaWJyZQ==}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:8080}
+    allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS}
+  inventory:
+    reservation-ttl-minutes: ${INVENTORY_RESERVATION_TTL_MINUTES:30}
+    low-stock-threshold: ${INVENTORY_LOW_STOCK_THRESHOLD:10}
+    cache-ttl-seconds: ${INVENTORY_CACHE_TTL_SECONDS:30}
+
+resilience4j:
+  retry:
+    instances:
+      inventory-operation:
+        max-attempts: 3
+        wait-duration: 500ms
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.dao.OptimisticLockingFailureException
+          - org.springframework.dao.CannotAcquireLockException
+          - java.sql.SQLException
+        ignore-exceptions:
+          - com.mercadolibre.distributed_inventory.domain.exception.InsufficientStockException
+          - com.mercadolibre.distributed_inventory.domain.exception.InvalidReservationException
+          - com.mercadolibre.distributed_inventory.domain.exception.NotFoundException
+          - java.lang.IllegalArgumentException
+
+      reservation-operation:
+        max-attempts: 2
+        wait-duration: 300ms
+        exponential-backoff-multiplier: 1.5
+        retry-exceptions:
+          - org.springframework.dao.OptimisticLockingFailureException
+          - org.springframework.dao.CannotAcquireLockException
+        ignore-exceptions:
+          - com.mercadolibre.distributed_inventory.domain.exception.InsufficientStockException
+          - com.mercadolibre.distributed_inventory.domain.exception.InvalidReservationException
+          - com.mercadolibre.distributed_inventory.domain.exception.NotFoundException
+          - com.mercadolibre.distributed_inventory.domain.exception.DomainException
+
+      transfer-operation:
+        max-attempts: 3
+        wait-duration: 1s
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.dao.OptimisticLockingFailureException
+          - org.springframework.dao.CannotAcquireLockException
+          - java.sql.SQLException
+
+  circuitbreaker:
+    instances:
+      inventory-service:
+        failure-rate-threshold: 60
+        slow-call-rate-threshold: 50
+        slow-call-duration-threshold: 2s
+        permitted-number-of-calls-in-half-open-state: 3
+        minimum-number-of-calls: 5
+        wait-duration-in-open-state: 10s
+        sliding-window-type: count_based
+        sliding-window-size: 10
+        ignore-exceptions:
+          - com.mercadolibre.distributed_inventory.domain.exception.InsufficientStockException
+          - com.mercadolibre.distributed_inventory.domain.exception.InvalidReservationException
+          - com.mercadolibre.distributed_inventory.domain.exception.NotFoundException
+          - java.lang.IllegalArgumentException
+        record-exceptions:
+          - org.springframework.dao.OptimisticLockingFailureException
+          - org.springframework.dao.CannotAcquireLockException
+          - java.sql.SQLException
+          - org.springframework.transaction.TransactionException
+
+      event-publisher:
+        failure-rate-threshold: 70
+        slow-call-rate-threshold: 60
+        slow-call-duration-threshold: 3s
+        permitted-number-of-calls-in-half-open-state: 2
+        minimum-number-of-calls: 3
+        wait-duration-in-open-state: 15s
+        sliding-window-type: count_based
+        sliding-window-size: 8

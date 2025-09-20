@@ -1,0 +1,1462 @@
+{
+	"info": {
+		"_postman_id": "373793f8-c849-4ab5-bb40-3835e065d39c",
+		"name": "MERCADOLIBRE_TEST",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24860457",
+		"_collection_link": "https://lively-firefly-905048.postman.co/workspace/NEQUI_TECHNICAL_TEST~85b1a354-0ec1-4bad-a92d-163a3e7f6ccb/collection/24860457-373793f8-c849-4ab5-bb40-3835e065d39c?action=share&source=collection_link&creator=24860457"
+	},
+	"item": [
+		{
+			"name": "HEALTHCHECK",
+			"item": [
+				{
+					"name": "HEALTH",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"nuevo@ejemplo.com\",\r\n  \"password\": \"Password123\",\r\n  \"firstName\": \"Juan\",\r\n  \"lastName\": \"Pérez\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "HEALTH SIMPLE",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"nuevo@ejemplo.com\",\r\n  \"password\": \"Password123\",\r\n  \"firstName\": \"Juan\",\r\n  \"lastName\": \"Pérez\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/health/simple",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"health",
+								"simple"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CATEGORIES",
+			"item": [
+				{
+					"name": "LIST_CATEGORIES",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/categories?page=0&size=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"categories"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CREATE_CATEGORY",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":\"ROPA2\",\r\n    \"description\":\"mudas de ropa\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/categories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LIST_CATEGORY_BY_ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1Nzc0MjY3MCwiZXhwIjoxNzU3NzQ2MjcwfQ.0l1gZtnc_DI9h70dK4LvuXBUsGWAydPTaiGksf_8gxsaJqOjZRB2J-PKZ6KVxwohuowsrJPpm8KFyLmqrJAWBQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/categories/72e34dcb-02fe-47e4-8242-fb373f50f7e2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"categories",
+								"72e34dcb-02fe-47e4-8242-fb373f50f7e2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE_CATEGORY",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1Nzc0MjY3MCwiZXhwIjoxNzU3NzQ2MjcwfQ.0l1gZtnc_DI9h70dK4LvuXBUsGWAydPTaiGksf_8gxsaJqOjZRB2J-PKZ6KVxwohuowsrJPpm8KFyLmqrJAWBQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/categories/72e34dcb-02fe-47e4-8242-fb373f50f7e2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"categories",
+								"72e34dcb-02fe-47e4-8242-fb373f50f7e2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "PRODUCTS",
+			"item": [
+				{
+					"name": "LIST_PRODUCTS",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/products?page=0&size=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"products"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CREATE_PRODUCT",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"sku\":\"ADB-022244444\",\r\n    \"name\":\"car small 24\",\r\n    \"description\":\"a small car 24\",\r\n    \"categoryId\" :\"2b788dae-5b14-45ce-ac6b-1c150f3c6b02\",\r\n    \"price\":99.9\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LIST_CATEGORY_BY_ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/products/2d4d194e-8816-44cc-a91f-b6eb10303f98",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"products",
+								"2d4d194e-8816-44cc-a91f-b6eb10303f98"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE_PRODUCT",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/products/2d4d194e-8816-44cc-a91f-b6eb10303f98",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"products",
+								"2d4d194e-8816-44cc-a91f-b6eb10303f98"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "STORES",
+			"item": [
+				{
+					"name": "LIST_STORES",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stores?page=0&size=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stores"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CREATE_STORE",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\":\"999__333421\",\r\n    \"name\":\"NOOBSOP_234\",\r\n    \"address\":\"CLLAD 2212\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/stores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LIST_STORE_BY_ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stores/50ea8657-55a7-4a09-982e-6cde328a559d",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stores",
+								"50ea8657-55a7-4a09-982e-6cde328a559d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE_PRODUCT",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1Nzc0MjY3MCwiZXhwIjoxNzU3NzQ2MjcwfQ.0l1gZtnc_DI9h70dK4LvuXBUsGWAydPTaiGksf_8gxsaJqOjZRB2J-PKZ6KVxwohuowsrJPpm8KFyLmqrJAWBQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stores/efc6550c-55ae-4c0c-bc2d-407e0eba3404",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stores",
+								"efc6550c-55ae-4c0c-bc2d-407e0eba3404"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "INVENTARY",
+			"item": [
+				{
+					"name": "GET_PRODUCT_AVAILABILITY",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/inventory/availability?productId=b51e408e-6a8f-420a-a85f-582d3309bd59&storeId=50ea8657-55a7-4a09-982e-6cde328a559d&useCache=true",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"availability"
+							],
+							"query": [
+								{
+									"key": "productId",
+									"value": "b51e408e-6a8f-420a-a85f-582d3309bd59"
+								},
+								{
+									"key": "storeId",
+									"value": "50ea8657-55a7-4a09-982e-6cde328a559d"
+								},
+								{
+									"key": "useCache",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_INVENTORY_BY_STORE",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/inventory/store/50ea8657-55a7-4a09-982e-6cde328a559d",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"store",
+								"50ea8657-55a7-4a09-982e-6cde328a559d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LOW_STOCK_BY_STORE",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/inventory/low-stock?storeId=c6d40f83-1d16-451a-8754-5cfe22e4f9e1&threshold=30",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"low-stock"
+							],
+							"query": [
+								{
+									"key": "storeId",
+									"value": "c6d40f83-1d16-451a-8754-5cfe22e4f9e1"
+								},
+								{
+									"key": "threshold",
+									"value": "30"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "RESERVE",
+			"item": [
+				{
+					"name": "RESERVE_STOCK",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\": \"50ea8657-55a7-4a09-982e-6cde328a559d\",\r\n    \"productId\": \"b51e408e-6a8f-420a-a85f-582d3309bd59\",\r\n    \"quantity\":5,\r\n    \"orderRef\":\"CC-00002\",\r\n    \"customerId\":\"1007384950\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/reservations/reserve-stock",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"reservations",
+								"reserve-stock"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RELEASE_STOCK",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\": \"50ea8657-55a7-4a09-982e-6cde328a559d\",\r\n    \"productId\": \"b51e408e-6a8f-420a-a85f-582d3309bd59\",\r\n    \"quantity\":5,\r\n    \"orderRef\":\"CC-00002\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/reservations/release-stock",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"reservations",
+								"release-stock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONFIRM_STOCK",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\": \"50ea8657-55a7-4a09-982e-6cde328a559d\",\r\n    \"productId\": \"b51e408e-6a8f-420a-a85f-582d3309bd59\",\r\n    \"quantity\":5,\r\n    \"orderRef\":\"CC-00002\",\r\n    \"customerId\":\"1007384950\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/reservations/confirm-stock",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"reservations",
+								"confirm-stock"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "INVENTARY_OPERATIONS",
+			"item": [
+				{
+					"name": "ADJUST_STOCK_STORE_AND_PRODUCT",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1Nzc0MjY3MCwiZXhwIjoxNzU3NzQ2MjcwfQ.0l1gZtnc_DI9h70dK4LvuXBUsGWAydPTaiGksf_8gxsaJqOjZRB2J-PKZ6KVxwohuowsrJPpm8KFyLmqrJAWBQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\": \"c6d40f83-1d16-451a-8754-5cfe22e4f9e1\",\r\n    \"productId\": \"c9a56ea8-3d36-451a-95a6-e4996a5c14ca\",\r\n    \"quantity\":-60,\r\n    \"actor\":\"MAICOL ARCILA\",\r\n    \"referenceId\":\"DDDD-AAAAA-2222\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/inventory-operations/adjust-stock",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"inventory-operations",
+								"adjust-stock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RESTOCK_STORE_AND_PRODUCT",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\": \"50ea8657-55a7-4a09-982e-6cde328a559d\",\r\n    \"productId\": \"b51e408e-6a8f-420a-a85f-582d3309bd59\",\r\n    \"quantity\": 60,\r\n    \"actor\":\"MAICOL ARCILA\",\r\n    \"referenceId\":\"DDDD-AAAAA-2222\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/inventory-operations/restock",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"inventory-operations",
+								"restock"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TRANSFER_INVENTORY",
+			"item": [
+				{
+					"name": "CREATE_TRANSFER_STOCK",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fromStoreId\":\"50ea8657-55a7-4a09-982e-6cde328a559d\",\r\n    \"toStoreId\":\"43d1424a-4bf6-419b-8447-35910f2baa43\",\r\n    \"productId\":\"b51e408e-6a8f-420a-a85f-582d3309bd59\",\r\n    \"quantity\":5,\r\n    \"requestedBy\":\"maicol arcila\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/transfers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"transfers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "START_TRANSFER_STOCK",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/transfers/cc54c679-33ac-4abe-b1cb-162a17ffb0bd/start?actor=maicol22",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"transfers",
+								"cc54c679-33ac-4abe-b1cb-162a17ffb0bd",
+								"start"
+							],
+							"query": [
+								{
+									"key": "actor",
+									"value": "maicol22"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FAIL_TRANSFER_STOCK",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1Nzc0MjY3MCwiZXhwIjoxNzU3NzQ2MjcwfQ.0l1gZtnc_DI9h70dK4LvuXBUsGWAydPTaiGksf_8gxsaJqOjZRB2J-PKZ6KVxwohuowsrJPpm8KFyLmqrJAWBQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/transfers/d1158317-fa41-4666-a5b5-f40c40575524/fail?actor=maicol22",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"transfers",
+								"d1158317-fa41-4666-a5b5-f40c40575524",
+								"fail"
+							],
+							"query": [
+								{
+									"key": "actor",
+									"value": "maicol22"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "COMPLETE_TRANSFER_STOCK",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"actor\":\"maicol122\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/transfers/cc54c679-33ac-4abe-b1cb-162a17ffb0bd/complete?actor=maicol1233",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"transfers",
+								"cc54c679-33ac-4abe-b1cb-162a17ffb0bd",
+								"complete"
+							],
+							"query": [
+								{
+									"key": "actor",
+									"value": "maicol1233"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "USERS",
+			"item": [
+				{
+					"name": "CREATE_USER",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBjb21wYW55LmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzU3NjU1NTcyLCJleHAiOjE3NTc2NTkxNzJ9.6KDDEj-R7sC38GBT-PaTGh5ffon0TROPxyOyD40Z_KciYwR8i_vqlU5R1_OYl6xw0COcLTUv5Z0s0yV6dzPLKQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"maicol19121\",\r\n    \"email\":\"maicoldev054@gmail.com\",\r\n    \"password\":\"maicol133\",\r\n    \"role\": \"EMPLOYEE\",\r\n    \"firstName\":\"maicol\",\r\n    \"lastName\":\"arcila\",\r\n    \"storeId\":\"ec071c3e-5e67-4f08-b91a-ab807673450c\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_USER_PROFILE",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"maicol1912\",\r\n    \"email\":\"maicoldev05@gmail.com\",\r\n    \"password\":\"maicol133\",\r\n    \"role\": \"ADMIN\",\r\n    \"firstName\":\"maicol\",\r\n    \"lastName\":\"arcila\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CHANGE_PASSWORD",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBjb21wYW55LmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzU3NjU2OTkwLCJleHAiOjE3NTc2NjA1OTB9.QvV3u4pCnpLQMzEG7YcdUzebrSUCGfTiAgHqARuXThrRMctSd4YsHIIs_scdOy27VnYuZSy3rj62_2qXrWo-aw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"currentPassword\":\"admin123\",\r\n    \"newPassword\":\"admin1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/change-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_USER_BY_ID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"currentPassword\":\"admin123\",\r\n    \"newPassword\":\"admin1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/224dbedb-997f-4105-b2cb-5929848c2306",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"224dbedb-997f-4105-b2cb-5929848c2306"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UPDATE_USER",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBjb21wYW55LmNvbSIsInN1YiI6ImFkbWluIiwiaWF0IjoxNzU3NjU2OTkwLCJleHAiOjE3NTc2NjA1OTB9.QvV3u4pCnpLQMzEG7YcdUzebrSUCGfTiAgHqARuXThrRMctSd4YsHIIs_scdOy27VnYuZSy3rj62_2qXrWo-aw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"maicol09999@gmail.com\",\r\n    \"active\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/a0d7129d-353f-4299-9a6b-23b77895e1c8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"a0d7129d-353f-4299-9a6b-23b77895e1c8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ASSIGN_STORE",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\":\"50ea8657-55a7-4a09-982e-6cde328a559d\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/224dbedb-997f-4105-b2cb-5929848c2306",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"224dbedb-997f-4105-b2cb-5929848c2306"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_USER_BY_STORE",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\":\"ec071c3e-5e67-4f08-b91a-ab807673450c\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/store/ec071c3e-5e67-4f08-b91a-ab807673450c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"store",
+								"ec071c3e-5e67-4f08-b91a-ab807673450c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_ALL_EMPLOYEES",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\":\"ec071c3e-5e67-4f08-b91a-ab807673450c\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/employees",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"employees"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET_ALL_ADMINS",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1NzgyMzkwNSwiZXhwIjoxNzU3ODI3NTA1fQ.MgX6zNmHfblfoo1qgkzM6wc3sjbRIsLBtCUhQ7nIhCkJkK-EZN_L7PlgEbUNZofpnmW-PcujxpOqn_876W2G4w",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"storeId\":\"ec071c3e-5e67-4f08-b91a-ab807673450c\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/users/admins",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"admins"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AUTH",
+			"item": [
+				{
+					"name": "LOGIN",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJyb2xlcyI6eyJpZCI6ImNhYjgyNzgyLWY1NGEtNDUzMi1hZWNiLWQxMTUzODMxZTkyMyIsIm5hbWUiOiJBRE1JTiIsImRlc2NyaXB0aW9uIjoiQURNSU4ifSwidXNlcklkIjoiYTBkNzEyOWQtMzUzZi00Mjk5LTlhNmItMjNiNzc4OTVlMWM4IiwiZW1haWwiOiJhZG1pbkBhZG1pbi5jb20iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc1Nzc0MjY3MCwiZXhwIjoxNzU3NzQ2MjcwfQ.0l1gZtnc_DI9h70dK4LvuXBUsGWAydPTaiGksf_8gxsaJqOjZRB2J-PKZ6KVxwohuowsrJPpm8KFyLmqrJAWBQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"admin1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
